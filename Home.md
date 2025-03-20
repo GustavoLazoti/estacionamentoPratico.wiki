@@ -53,6 +53,8 @@ O software solucionará diversos problemas encontrados nos sistemas tradicionais
 
 Atualmente, os estacionamentos típicos funcionam com processos manuais ou semi-automatizados.
 
+![WhatsApp Image 2025-03-19 at 20 42 56](https://github.com/user-attachments/assets/dfba1d9d-ac4d-4830-9b32-d30cadd83e77)
+
 1. **Entrada do veículo:** O cliente recebe um ticket físico através de uma máquina dispensadora ou funcionário. Alternativamente, em alguns sistemas, a placa é registrada manualmente por um atendente.
 2. **Permanência no estacionamento:** O cliente deve guardar o ticket físico ou lembrar-se de sua vaga/horário de entrada.
 3. **Processo de pagamento:** Antes de sair, o cliente precisa localizar um terminal ou guichê de pagamento, enfrentar possíveis filas, inserir o ticket físico ou informar sua placa, e realizar o pagamento através de dinheiro, cartão ou outros meios disponíveis.
@@ -68,6 +70,7 @@ O mercado de estacionamentos enfrenta desafios relacionados à ineficiência ope
 Este projeto responde a essa necessidade oferecendo uma solução que automatiza o processo de identificação e pagamento através de tecnologia de reconhecimento de placas, reduzindo custos operacionais para administradores de estacionamentos e simplificando significativamente a experiência dos usuários.
 
 ### 2.1 Modelo de Negócio Proposto
+![Imagem1](https://github.com/user-attachments/assets/7ed98d82-a360-4018-bb35-4b2a1622bad8)
 
 #### Fluxo do Cliente:
 
