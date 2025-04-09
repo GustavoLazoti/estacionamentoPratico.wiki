@@ -70,7 +70,7 @@ O mercado de estacionamentos enfrenta desafios relacionados à ineficiência ope
 Este projeto responde a essa necessidade oferecendo uma solução que automatiza o processo de identificação e pagamento através de tecnologia de reconhecimento de placas, reduzindo custos operacionais para administradores de estacionamentos e simplificando significativamente a experiência dos usuários.
 
 ### 2.1 Modelo de Negócio Proposto
-![Imagem1](https://github.com/user-attachments/assets/7ed98d82-a360-4018-bb35-4b2a1622bad8)
+![Image](https://github.com/user-attachments/assets/7407ea30-ade7-4782-8b8e-259b38c7ed22)
 
 #### Fluxo do Cliente:
 
