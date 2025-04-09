@@ -130,7 +130,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 
 ### 3.3 Diagrama de Estados
-[Diagrama de Estados para uma Entidade de Negócio]
+![Image](https://github.com/user-attachments/assets/875dec8f-22bb-45c0-8374-04f63c8d898b)
 
 ### 3.4 Protótipo
 [Link ou descrição do protótipo]
