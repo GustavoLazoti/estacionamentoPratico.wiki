@@ -114,18 +114,20 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 ## 3. Casos de Uso e Requisitos
 
 ### 3.1 Diagrama de Casos de Uso
-[Diagrama de casos de uso]
+![Image](https://github.com/user-attachments/assets/c0673632-68a5-4fb0-9032-4349c4fd3e1a)
 
 ### 3.2 Especificação do Cenário de Caso de Uso (opcional)
-[Descrever dois casos de uso de negócio]
 
 **Tabela 3 - Descrição do caso de uso**
 
-| **Ator** | **Pré-condições** | **Fluxo básico** | **Fluxo alternativo 1** | ... | **Fluxo alternativo n** | **Pós-condições** |
-|----------|-------------------|------------------|-------------------------|-----|-------------------------|-------------------|
-| [Ator]   | [Condição]         | [Descrição]      | [Alternativa 1]         | ... | [Alternativa n]         | [Resultado]       |
+| **Ator** | **Pré-condições** | **Fluxo básico** | **Fluxo alternativo 1** | **Pós-condições** |
+|----------|-------------------|------------------|-------------------------|-------------------|
+| Cliente   | Cliente estar dentro do estacionamento         | O Cliente entra na aplicação via QR code, insere sua placa corretamente, efetua o pagamento corretamente.     |     O Cliente entra na aplicação via QR code, insere sua placa incorretamente, a aplicação retorna para o estado de pedir a placa até o cliente inserir sua placa corretamente. efetua o pagamento corretamente.         | O Cliente é liberado para sair       |
 
-**[Pode ser substituído por um diagrama de sequência – mostrando interação entre Ator e Sistema]**
+| **Ator** | **Pré-condições** | **Fluxo básico** | **Pós-condições** |
+|----------|-------------------|------------------|-------------------|
+| Estacionamento   | Estar aberto         | Estacionamento guarda o horário de entrada e a placa. Oferece essa informação a aplicação quando lhe é pedido. Aguarda o sinal de liberação da aplicação, e quando este é recebido, espera o Cliente chegar na catraca.     |    Libera o Cliente    |
+
 
 ### 3.3 Diagrama de Estados
 [Diagrama de Estados para uma Entidade de Negócio]
