@@ -42,12 +42,12 @@ Desenvolver um sistema automatizado de pagamento para estacionamentos que utiliz
 
 ### 1.1 Necessidade de Negócio
 
-O software solucionará diversos problemas encontrados nos sistemas tradicionais de cobrança de estacionamento, como:
+O software ajudará diversos clientes que encontram problemas nos sistemas tradicionais de cobrança de estacionamento, como:
 
-- Eliminação de filas em máquinas de pagamento e guichês.
-- Otimização do fluxo operacional do estacionamento com registros digitais automáticos.
-- Melhoria da experiência do cliente ao oferecer um processo de pagamento mais fluído e menos oneroso.
-- Redução de custos com equipamentos físicos.
+- Clientes com pressa, por meio da eliminação de filas em máquinas de pagamento e guichês.
+- Administradores dos estacionamentos, por meio da otimização do fluxo operacional do estacionamento com registros digitais automáticos.
+- clientes com dificuldades para usar o sistema de ticket, com a melhoria da experiência do cliente ao oferecer um processo de pagamento mais fluído e menos oneroso.
+- proprietários de estacionamentos, com a redução de custos com equipamentos físicos.
 
 ### 1.2 Visão atual do Negócio
 
