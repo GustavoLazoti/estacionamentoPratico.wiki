@@ -130,7 +130,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 
 ### 3.3 Diagrama de Estados
-![Image](https://github.com/user-attachments/assets/875dec8f-22bb-45c0-8374-04f63c8d898b)
+![Image](https://github.com/user-attachments/assets/13e6317d-f1fd-42de-91ef-8ae52deac19a)
 
 ### 3.4 Protótipo
 [Link ou descrição do protótipo]
