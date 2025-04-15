@@ -126,16 +126,30 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 ### 3.5 Requisitos Funcionais
 **Tabela 1 - Lista de Requisitos Funcionais**
 
-| **ID RF** | **Descrição** |
-|-----------|---------------|
-| [ID]      | [Descrição]   |
+| **ID RF** | **Descrição**                                                                 |
+|-----------|-------------------------------------------------------------------------------|
+| RF01      | O sistema deve capturar a placa do veículo automaticamente ao entrar no estacionamento. |
+| RF02      | O sistema deve calcular o valor a ser pago com base no tempo de permanência.  |
+| RF03      | O sistema deve enviar notificações via SMS ou e-mail com os dados para pagamento. |
+| RF04      | O sistema deve validar o pagamento via Pix antes de liberar a saída do veículo. |
+| RF05      | O sistema deve permitir o cadastro do cliente e de suas placas através de um site ou QR Code. |
+| RF06      | O sistema deve gerar relatórios diários de movimentação de veículos e pagamentos recebidos. |
+| RF07      | O sistema deve permitir a consulta manual de placas não reconhecidas automaticamente. |
+| RF08      | O sistema deve exibir uma mensagem de erro clara para o cliente em caso de falha no pagamento. |
 
 ### 3.6 Requisitos Não Funcionais
 **Tabela 2 - Lista de Requisitos Não Funcionais**
 
-| **ID RNF** | **Descrição** | **Classificação** |
-|------------|---------------|-------------------|
-| [ID]       | [Descrição]   | [Classificação]   |
+| **ID RNF** | **Descrição**                                                                 | **Classificação**       |
+|------------|-------------------------------------------------------------------------------|-------------------------|
+| RNF01      | O sistema deve estar disponível 99,9% do tempo, garantindo alta disponibilidade. | Alta Prioridade         |
+| RNF02      | O sistema deve proteger os dados dos clientes, garantindo conformidade com a LGPD (Lei Geral de Proteção de Dados). | Alta Prioridade         |
+| RNF03      | O sistema deve suportar até 1.000 transações simultâneas sem perda de desempenho. | Média Prioridade        |
+| RNF04      | O tempo médio de resposta do sistema deve ser inferior a 2 segundos.         | Alta Prioridade         |
+| RNF05      | O sistema deve utilizar criptografia para todas as transações financeiras realizadas via Pix. | Alta Prioridade         |
+| RNF06      | A interface do sistema deve ser intuitiva e acessível, seguindo padrões de usabilidade. | Média Prioridade        |
+| RNF07      | O sistema deve ser compatível com diferentes navegadores (Chrome, Firefox, Edge e Safari). | Baixa Prioridade        |
+| RNF08      | O sistema deve permitir integração com APIs externas, como sistemas de câmeras de reconhecimento de placas. | Média Prioridade        |
 
 ---
 
