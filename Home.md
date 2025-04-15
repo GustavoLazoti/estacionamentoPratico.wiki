@@ -121,7 +121,8 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 
 ### 3.3 Diagrama de Estados
-![Image](https://github.com/user-attachments/assets/13e6317d-f1fd-42de-91ef-8ae52deac19a)
+![Editor](https://github.com/user-attachments/assets/d6b0c5b9-9496-4647-a0af-e3cfd9421a11)
+
 
 ### 3.4 Protótipo
 Imaginamos uma tela para administradores, representada pela figura abaixo (Alto nível).
