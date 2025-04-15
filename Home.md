@@ -72,7 +72,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 ### 2.1 Modelo de Negócio Proposto
 ![Image](https://github.com/user-attachments/assets/7407ea30-ade7-4782-8b8e-259b38c7ed22)
 
-#### Fluxo do Cliente:
+## Fluxo do Cliente:
 
 1. O cliente entra no estacionamento.
 2. Após estacionar o veículo:
