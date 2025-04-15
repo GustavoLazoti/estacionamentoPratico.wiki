@@ -95,19 +95,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 ### 2.2 Diagrama de Classes de Domínio
 
-| **Nome da Classe**           | **Descrição**                                                                                                                                  |
-|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Veículo**                   | Representa um automóvel que utiliza o estacionamento. Armazena informações como placa, modelo, cor e outros atributos de identificação.       |
-| **Cliente**                   | Representa o usuário do sistema, proprietário de um ou mais veículos. Contém dados pessoais, informações de contato e credenciais de acesso.  |
-| **Estacionamento**            | Representa o local físico onde os veículos são estacionados. Contém informações sobre endereço, capacidade, horário de funcionamento e preços.|
-| **Registro**                  | Representa uma entrada e saída de um veículo no estacionamento. Armazena timestamps de entrada/saída, duração da permanência e status atual.  |
-| **Pagamento**                 | Representa uma transação financeira realizada pelo cliente. Contém informações como valor, data/hora, método de pagamento (Pix) e status.     |
-| **NotificaçãoPagamento**      | Representa mensagens enviadas aos clientes sobre pendências de pagamento, comprovantes e lembretes. Inclui canal de envio (email/SMS), conteúdo e status. |
-| **QRCode**                    | Representa os códigos gerados para facilitar o cadastro de novos clientes e para pagamento via Pix. Contém dados de validade, tipo e informações codificadas. |
-| **RegistroCaptura**           | Representa os dados de captura de imagem da placa realizados pelas câmeras. Inclui timestamp, imagem capturada, confiabilidade do reconhecimento e resultado da leitura. |
-| **TabelaPreços**              | Representa a estrutura de precificação do estacionamento. Inclui valores por período, descontos, tarifas especiais e regras de cobrança.       |
-| **HistóricoEstacionamento**   | Mantém o histórico completo de utilizações do estacionamento por um cliente/veículo, permitindo consultas e análises posteriores.            |
-| **ConfiguraçãoSistema**       | Armazena parâmetros de configuração global do sistema, como tempos de tolerância, políticas de notificação e regras de negócio.               |
+![Untitled diagram-2025-04-15-003155](https://github.com/user-attachments/assets/cec7ca24-88cb-4964-aeed-df3125859d0b)
 
 ---
 
@@ -150,6 +138,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 | [ID]       | [Descrição]   | [Classificação]   |
 
 ---
+
 
 ## 4. Modelos de Projeto
 
