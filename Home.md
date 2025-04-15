@@ -145,19 +145,24 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 ### 3.5 Requisitos Funcionais
 **Tabela 1 - Lista de Requisitos Funcionais**
 
+## Requisitos Funcionais
+
 | **ID RF** | **Descrição**                                                                 |
 |-----------|-------------------------------------------------------------------------------|
 | RF01      | O sistema deve capturar a placa do veículo automaticamente ao entrar no estacionamento. |
-| RF02      | O sistema deve calcular o valor a ser pago com base no tempo de permanência.  |
-| RF03      | O sistema deve enviar notificações via SMS ou e-mail com os dados para pagamento. |
-| RF04      | O sistema deve validar o pagamento via Pix antes de liberar a saída do veículo. |
-| RF05      | O sistema deve permitir o cadastro do cliente e de suas placas através de um site ou QR Code. |
-| RF06      | O sistema deve gerar relatórios diários de movimentação de veículos e pagamentos recebidos. |
-| RF07      | O sistema deve permitir a consulta manual de placas não reconhecidas automaticamente. |
-| RF08      | O sistema deve exibir uma mensagem de erro clara para o cliente em caso de falha no pagamento. |
+| RF02      | O sistema deve registrar a placa no banco de dados ao capturá-la na entrada. |
+| RF03      | O sistema deve calcular o valor da estadia com base no horário de entrada e no horário de solicitação de pagamento. |
+| RF04      | O sistema deve gerar as informações de pagamento (ex.: QR Code Pix) e enviá-las ao cliente. |
+| RF05      | O sistema deve registrar o pagamento no banco de dados após sua confirmação. |
+| RF06      | O sistema deve registrar o horário máximo permitido para saída do veículo (15 minutos após o pagamento). |
+| RF07      | O sistema deve capturar a placa do veículo novamente ao sair e verificar se o pagamento foi realizado. |
+| RF08      | O sistema deve liberar a saída do veículo se o pagamento for confirmado e estiver dentro do prazo permitido. |
+| RF09      | O sistema deve permitir a consulta manual de placas não reconhecidas automaticamente. |
 
 ### 3.6 Requisitos Não Funcionais
 **Tabela 2 - Lista de Requisitos Não Funcionais**
+
+## Requisitos Não Funcionais
 
 | **ID RNF** | **Descrição**                                                                 | **Classificação**       |
 |------------|-------------------------------------------------------------------------------|-------------------------|
@@ -169,6 +174,8 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 | RNF06      | A interface do sistema deve ser intuitiva e acessível, seguindo padrões de usabilidade. | Média Prioridade        |
 | RNF07      | O sistema deve ser compatível com diferentes navegadores (Chrome, Firefox, Edge e Safari). | Baixa Prioridade        |
 | RNF08      | O sistema deve permitir integração com APIs externas, como sistemas de câmeras de reconhecimento de placas. | Média Prioridade        |
+| RNF09      | O sistema deve garantir que as capturas de placas sejam feitas com uma precisão mínima de 95%. | Alta Prioridade         |
+| RNF10      | O sistema deve garantir que a validação e liberação do veículo na saída ocorram em menos de 3 segundos. | Alta Prioridade         |
 
 ---
 
