@@ -74,24 +74,28 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 #### Fluxo do Cliente:
 
-1. Cliente entra no estacionamento.
-2. Após estacionar o veículo, verifica-se se o cliente já está cadastrado.
-3. Se não estiver cadastrado, o cliente efetua o cadastro de sua placa na plataforma.
-4. Ao sair, recebe notificação e as informações para efetuar o pagamento.
-5. Acessa o site de pagamento.
-6. Realiza o pagamento.
+1. O cliente entra no estacionamento.
+2. Após estacionar o veículo:
+   - Verifica-se se o cliente já está cadastrado no sistema.
+   - Caso **não esteja cadastrado**, o sistema automaticamente cadastra e aguarda a finalização do cadastro via mensagem).
+3. Durante a saída:
+   - O cliente recebe uma notificação com as informações para efetuar o pagamento.
+   - O cliente acessa o site de pagamento e realiza o pagamento.
+4. Após o pagamento, o cliente é liberado para sair do estacionamento.
 
 #### Fluxo do Sistema:
 
-1. Câmera captura a placa na entrada.
-2. Sistema registra e verifica se o veículo está cadastrado.
-3. Monitora a permanência do veículo.
-4. Detecta a saída do veículo.
-5. Calcula o valor com base no tempo.
-6. Gera cobrança e envia notificação.
-7. Processa o pagamento.
-8. Confirma a transação e envia comprovante.
-9. Encerra o processo ou gerencia casos de não pagamento.
+1. O sistema captura a placa do carro na **entrada**.
+2. O sistema registra a placa no banco de dados.
+3. Durante a permanência do veículo, o sistema aguarda o momento em que o cliente solicita o pagamento.
+   - O sistema calcula o valor da estadia com base no horário de entrada e no horário da solicitação de pagamento.
+4. O sistema gera as informações de pagamento (ex.: QR Code Pix) e as envia ao cliente.
+5. Após o pagamento, o sistema:
+   - Registra o pagamento no banco de dados.
+   - Registra o horário máximo que o veículo deve sair (15 minutos a partir do pagamento).
+6. Na saída, o sistema captura a placa novamente.
+   - Caso o pagamento esteja confirmado e dentro do prazo, o sistema realiza a liberação do carro.
+   - Caso contrário, o sistema bloqueia a saída até que o pagamento seja regularizado.
 
 ### 2.2 Diagrama de Classes de Domínio
 
