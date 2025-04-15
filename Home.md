@@ -121,7 +121,22 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 ![Image](https://github.com/user-attachments/assets/13e6317d-f1fd-42de-91ef-8ae52deac19a)
 
 ### 3.4 Protótipo
-[Link ou descrição do protótipo]
+Imaginamos uma tela para administradores, representada pela figura abaixo (Alto nível).
+
+```
++------------------------------------+
+|         Painel do Administrador    |
++------------------------------------+
+|   Veículos Estacionados:           |
+|   1. Placa: ABC-1234               |
+|      Horário de Entrada: 14:00     |
+|   2. Placa: DEF-5678               |
+|      Horário de Entrada: 15:30     |
+|                                    |
+|   [Consultar Placa]                |
+|   [Gerar Relatório Diário]         |
++------------------------------------+
+```
 
 ### 3.5 Requisitos Funcionais
 **Tabela 1 - Lista de Requisitos Funcionais**
