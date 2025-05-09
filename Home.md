@@ -199,8 +199,77 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 ![Image](https://github.com/user-attachments/assets/9e56f350-c276-46c6-8fea-ec957e15c20e)
 **Figura 4 – Diagrama de Componentes**
 
-[Explicitar a especificação da interface implementada pelo componente de software no modelo.]
+Especificação de interface:
+Classes e seus Atributos:
 
+Cliente:
+
+   id: Identificador único do cliente.
+   nome: Nome do cliente.
+   cpf: Número do CPF do cliente.
+   telefone: Número de telefone do cliente.
+   email: Endereço de email do cliente.
+   veiculo: Associação com a classe Veiculo (um cliente pode ter um ou mais veículos).
+   reserva: Associação com a classe Reserva (um cliente pode ter uma ou mais reservas).
+   pagamento: Associação com a classe Pagamento (um cliente pode ter um ou mais pagamentos).
+
+Veiculo:
+
+   placa: Placa do veículo.
+   modelo: Modelo do veículo.
+   cor: Cor do veículo.
+   cliente: Associação com a classe Cliente (um veículo pertence a um cliente).
+   ReconhecimentoPlaca:
+
+   imagem: Imagem da placa.
+   placaReconhecida: Placa reconhecida na imagem.
+   dataHora: Data e hora do reconhecimento.
+
+Pagamento:
+
+   id: Identificador único do pagamento.
+   valor: Valor do pagamento.
+   dataHora: Data e hora do pagamento.
+   formaPagamento: Forma de pagamento utilizada.
+   cliente: Associação com a classe Cliente.
+   reserva: Associação com a classe Reserva.
+
+Reserva:
+
+  - id: Identificador único da reserva.
+  - dataHoraEntrada: Data e hora da entrada prevista.
+  - dataHoraSaida: Data e hora da saída prevista.
+  - cliente: Associação com a classe Cliente.
+  - vaga: Associação com a classe Vaga.
+  - pagamento: Associação com a classe Pagamento.
+
+Vaga:
+
+  - numero: Número da vaga.
+  - ocupada: Indica se a vaga está ocupada (booleano).
+  - reserva: Associação com a classe Reserva.
+
+Estacionamento:
+
+  - nome: Nome do estacionamento.
+  - endereco: Endereço do estacionamento.
+  - vagas: Coleção de vagas (Vaga).
+  - reservas: Coleção de reservas (Reserva).
+
+Cancela:
+
+  - id: Identificador único da cancela.
+  - status: Status da cancela (aberta ou fechada).
+  - dataHoraAbertura: Data e hora da última abertura.
+  - dataHoraFechamento: Data e hora do último fechamento.
+
+Registro:
+
+  - id: Identificador único do registro.
+  - dataHoraEntrada: Data e hora de entrada.
+  - dataHoraSaida: Data e hora de saída.
+  - placa: Placa do veículo.
+  - valorPago: Valor pago.
 ---
 
 ## 6. Arquitetura em Camadas
