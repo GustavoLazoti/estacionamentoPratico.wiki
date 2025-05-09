@@ -200,39 +200,38 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 **Figura 4 – Diagrama de Componentes**
 
 Especificação de interface:
-Classes e seus Atributos:
 
 Cliente:
 
-   id: Identificador único do cliente.
-   nome: Nome do cliente.
-   cpf: Número do CPF do cliente.
-   telefone: Número de telefone do cliente.
-   email: Endereço de email do cliente.
-   veiculo: Associação com a classe Veiculo (um cliente pode ter um ou mais veículos).
-   reserva: Associação com a classe Reserva (um cliente pode ter uma ou mais reservas).
-   pagamento: Associação com a classe Pagamento (um cliente pode ter um ou mais pagamentos).
+  - id: Identificador único do cliente.
+  - nome: Nome do cliente.
+  - cpf: Número do CPF do cliente.
+  - telefone: Número de telefone do cliente.
+  - email: Endereço de email do cliente.
+  - veiculo: Associação com a classe Veiculo (um cliente pode ter um ou mais veículos).
+  - reserva: Associação com a classe Reserva (um cliente pode ter uma ou mais reservas).
+  - pagamento: Associação com a classe Pagamento (um cliente pode ter um ou mais pagamentos).
 
 Veiculo:
 
-   placa: Placa do veículo.
-   modelo: Modelo do veículo.
-   cor: Cor do veículo.
-   cliente: Associação com a classe Cliente (um veículo pertence a um cliente).
+  - placa: Placa do veículo.
+  - modelo: Modelo do veículo.
+  - cor: Cor do veículo.
+  - cliente: Associação com a classe Cliente (um veículo pertence a um cliente).
    ReconhecimentoPlaca:
 
-   imagem: Imagem da placa.
-   placaReconhecida: Placa reconhecida na imagem.
-   dataHora: Data e hora do reconhecimento.
+  - imagem: Imagem da placa.
+  - placaReconhecida: Placa reconhecida na imagem.
+  - dataHora: Data e hora do reconhecimento.
 
 Pagamento:
 
-   id: Identificador único do pagamento.
-   valor: Valor do pagamento.
-   dataHora: Data e hora do pagamento.
-   formaPagamento: Forma de pagamento utilizada.
-   cliente: Associação com a classe Cliente.
-   reserva: Associação com a classe Reserva.
+  - id: Identificador único do pagamento.
+  - valor: Valor do pagamento.
+  - dataHora: Data e hora do pagamento.
+  - formaPagamento: Forma de pagamento utilizada.
+  - cliente: Associação com a classe Cliente.
+  - reserva: Associação com a classe Reserva.
 
 Reserva:
 
