@@ -191,7 +191,8 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 
 **Figura 3.3 – Diagrama de Classes**
 
----
+![Classe UML](https://github.com/user-attachments/assets/999c9dec-a452-47c6-9aae-7df3f7761598)
+
 
 ## 5. Modelos de Componentes
 
