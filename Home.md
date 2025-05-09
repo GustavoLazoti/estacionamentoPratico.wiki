@@ -196,7 +196,7 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 
 ## 5. Modelos de Componentes
 
-![Image](https://github.com/user-attachments/assets/29e7897c-1faa-430e-b856-300a1690e841) 
+![Image](https://github.com/user-attachments/assets/9e56f350-c276-46c6-8fea-ec957e15c20e)
 **Figura 4 – Diagrama de Componentes**
 
 [Explicitar a especificação da interface implementada pelo componente de software no modelo.]
