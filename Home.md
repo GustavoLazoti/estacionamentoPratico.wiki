@@ -242,16 +242,10 @@ Reserva:
   - vaga: Associação com a classe Vaga.
   - pagamento: Associação com a classe Pagamento.
 
-Vaga:
-
-  - numero: Número da vaga.
-  - ocupada: Indica se a vaga está ocupada (booleano).
-  - reserva: Associação com a classe Reserva.
-
 Estacionamento:
 
   - nome: Nome do estacionamento.
-  - endereco: Endereço do estacionamento.
+  - endereço: Endereço do estacionamento.
   - vagas: Coleção de vagas (Vaga).
   - reservas: Coleção de reservas (Reserva).
 
@@ -269,6 +263,7 @@ Registro:
   - dataHoraSaida: Data e hora de saída.
   - placa: Placa do veículo.
   - valorPago: Valor pago.
+
 ---
 
 ## 6. Arquitetura em Camadas
