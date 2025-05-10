@@ -189,6 +189,17 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 
 [Elaborar o Diagrama de Classes de Projeto a partir dos diagramas de sequência.]
 
+### Diagrama de Modelos de Interação
+Caso de uso para entrada de veículo:
+![mermaid-diagram-2025-05-09-231155](https://github.com/user-attachments/assets/a6c0bb30-a76e-4826-9635-15f5803ab27f)
+
+Caso de uso para pagamento:
+![mermaid-diagram-2025-05-09-232338](https://github.com/user-attachments/assets/ce58fd81-b925-4ace-8c2b-2f98a8b5a27a)
+
+Caso de uso para saida do estaciomento:
+![mermaid-diagram-2025-05-09-232819](https://github.com/user-attachments/assets/fbdf7854-4486-4314-b647-739e963cca62)
+
+
 **Figura 3.3 – Diagrama de Classes**
 
 ![Classe UML](https://github.com/user-attachments/assets/999c9dec-a452-47c6-9aae-7df3f7761598)
@@ -259,10 +270,133 @@ Registro:
 ## 6. Arquitetura em Camadas
 
 [Explicitar a divisão em camadas lógicas e a distribuição dos componentes e módulos em cada camada.]
+![image](https://github.com/user-attachments/assets/995a1900-f52c-4a43-afc0-a4fbb2e4c784)
+
+### Usuário/Condutor
+- **Descrição**: Representa o usuário final que interage com o sistema para entrada e saída do veículo em um estacionamento.
+- **Função**: Realiza ações como aproximar o veículo das cancelas, efetuar pagamentos ou aguardar a liberação da saída.
 
 ---
 
-## 7. Modelo de Implantação
+### Entradas/Saídas
+- **Descrição**: Ponto de interação inicial entre o usuário e o sistema, responsável por capturar os eventos (entrada ou saída do veículo) e encaminhá-los para o sistema através do **API REST**.
+- **Função**: Serve como o gatilho para os processos subsequentes, como validação de placa, registro de logs e liberação de cancelas.
+
+---
+
+### API REST
+- **Descrição**: Interface central para comunicação entre os módulos do sistema. Todos os dados e comandos transitam por esta camada.
+- **Função**: 
+  - Receber solicitações de entrada ou saída de veículos.
+  - Encaminhar essas solicitações para os módulos responsáveis (Ex.: Módulo de Pagamento e Pix).
+  - Garantir que os dados sejam processados de maneira padronizada.
+
+---
+
+### Módulo de Entrada de Veículos
+- **Descrição**: Gerencia todas as operações relacionadas à entrada de veículos, incluindo validação de placa e registro da entrada no sistema.
+- **Função**: 
+  - Registrar a entrada do veículo.
+  - Interagir com o **Serviço de Logs Singleton** para manter o histórico de acessos.
+  - Atualizar o **Banco de Dados** com os dados do veículo.
+
+---
+
+### Módulo de Saída de Veículos
+- **Descrição**: Gerencia as operações relacionadas à saída de veículos, incluindo validação de pagamento e liberação de saída.
+- **Função**: 
+  - Validar se o pagamento foi realizado.
+  - Interagir com o **Serviço de Logs Singleton** para registrar a saída.
+  - Atualizar o **Banco de Dados** com os dados de saída.
+
+---
+
+### Serviço de Logs Singleton
+- **Descrição**: Implementado como um **Singleton**, este serviço garante que uma única instância seja responsável por centralizar os registros de entrada, saída e eventos no sistema.
+- **Função**: 
+  - Registrar eventos de entrada e saída de veículos.
+  - Fornecer logs para auditoria e geração de relatórios.
+- **Padrão Utilizado**: **Singleton** - Garante que haja apenas uma instância do serviço de logs em todo o sistema.
+
+---
+
+### Banco de Dados
+- **Descrição**: Armazena todas as informações relevantes do sistema, como histórico de entradas e saídas, dados de pagamento e logs.
+- **Função**: 
+  - Suporte persistente para operações do sistema.
+  - Fornecer dados para consultas e validações futuras.
+
+---
+
+### Módulo de Pagamento e Pix
+- **Descrição**: Responsável por gerenciar todas as operações relacionadas a pagamentos, incluindo a geração de QR Codes Pix e integração com APIs externas.
+- **Função**: 
+  - Validar e processar pagamentos.
+  - Integrar-se com APIs de Pix e WhatsApp.
+  - Garantir que o pagamento seja registrado no sistema.
+
+---
+
+### Adapter para API Pix
+- **Descrição**: Um **Adapter** que converte a interface da API Pix para o formato esperado pelo sistema.
+- **Função**:
+  - Facilitar a comunicação com serviços externos de pagamento Pix.
+  - Garantir que o sistema seja independente de mudanças na API da integração.
+- **Padrão Utilizado**: **Adapter** - Permite que o sistema converse com a API Pix, mesmo que a interface dela seja incompatível com o sistema.
+
+---
+
+### Façade para Serviços Pix
+- **Descrição**: Uma **Façade** que encapsula a complexidade da comunicação com a API Pix, oferecendo uma interface simplificada para o **Módulo de Pagamento e Pix**.
+- **Função**:
+  - Simplificar chamadas para a API Pix.
+  - Gerenciar tarefas como autenticação e envio de solicitações em uma única interface.
+- **Padrão Utilizado**: **Façade** - Fornece uma interface de alto nível para interagir com o subsistema de Pix.
+
+---
+
+### Adapter para API WhatsApp
+- **Descrição**: Um **Adapter** que traduz a interface da API WhatsApp para o formato esperado pelo sistema.
+- **Função**:
+  - Enviar notificações ou atualizações via WhatsApp.
+  - Garantir compatibilidade com mudanças futuras na API WhatsApp.
+- **Padrão Utilizado**: **Adapter** - Facilita a integração com a API WhatsApp.
+
+---
+
+### Façade para Serviços WhatsApp
+- **Descrição**: Uma **Façade** que encapsula a complexidade da comunicação com a API WhatsApp, oferecendo uma interface simplificada para o **Módulo de Pagamento e Pix**.
+- **Função**:
+  - Simplificar o envio de mensagens via WhatsApp.
+  - Gerenciar tarefas como autenticação e envio de mensagens em uma única interface.
+- **Padrão Utilizado**: **Façade** - Fornece uma interface de alto nível para interagir com o subsistema de WhatsApp.
+
+---
+
+### Factory Method Gerador de QR Code
+- **Descrição**: Um **Factory Method** usado para criar instâncias de geradores de QR Codes Pix.
+- **Função**:
+  - Permitir flexibilidade ao criar diferentes implementações de geradores de QR Code.
+  - Facilitar a substituição ou extensão de funcionalidades no futuro.
+- **Padrão Utilizado**: **Factory Method** - Define uma interface para criar objetos, mas permite que subclasses decidam qual classe instanciar.
+
+---
+
+### Instância de Gerador Prototype
+- **Descrição**: Um **Prototype** usado para criar clones de objetos geradores de QR Code com configurações padrão.
+- **Função**:
+  - Evitar recriação de objetos do zero, utilizando a clonagem de instâncias existentes.
+- **Padrão Utilizado**: **Prototype** - Especifica novos objetos copiando protótipos já existentes.
+
+---
+### Decorator Validação e Logs
+- **Descrição**: Um **Decorator** que adiciona funcionalidades de validação e registro de logs às operações realizadas pelo **Módulo de Pagamento e Pix**.
+- **Função**:
+  - Adicionar responsabilidades extras (como validações e logs) de maneira dinâmica, sem alterar a estrutura original do objeto.
+- **Padrão Utilizado**: **Decorator** - Anexa funcionalidades adicionais a um objeto dinamicamente.
+---
+
+### 7. Modelo de Implantação
 
 Elaborar um diagrama de Deployment para o projeto apresentando a tecnologia que será utilizada em cada camada da arquitetura.
 
