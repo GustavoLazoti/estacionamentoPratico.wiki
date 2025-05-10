@@ -206,10 +206,7 @@ Cliente:
   - id: Identificador único do cliente.
   - nome: Nome do cliente.
   - cpf: Número do CPF do cliente.
-  - telefone: Número de telefone do cliente.
-  - email: Endereço de email do cliente.
   - veiculo: Associação com a classe Veiculo (um cliente pode ter um ou mais veículos).
-  - reserva: Associação com a classe Reserva (um cliente pode ter uma ou mais reservas).
   - pagamento: Associação com a classe Pagamento (um cliente pode ter um ou mais pagamentos).
 
 Veiculo:
@@ -218,7 +215,8 @@ Veiculo:
   - modelo: Modelo do veículo.
   - cor: Cor do veículo.
   - cliente: Associação com a classe Cliente (um veículo pertence a um cliente).
-   ReconhecimentoPlaca:
+   
+Reconhecimento de Placa:
 
   - imagem: Imagem da placa.
   - placaReconhecida: Placa reconhecida na imagem.
@@ -231,23 +229,15 @@ Pagamento:
   - dataHora: Data e hora do pagamento.
   - formaPagamento: Forma de pagamento utilizada.
   - cliente: Associação com a classe Cliente.
-  - reserva: Associação com a classe Reserva.
-
-Reserva:
-
-  - id: Identificador único da reserva.
-  - dataHoraEntrada: Data e hora da entrada prevista.
-  - dataHoraSaida: Data e hora da saída prevista.
-  - cliente: Associação com a classe Cliente.
-  - vaga: Associação com a classe Vaga.
-  - pagamento: Associação com a classe Pagamento.
 
 Estacionamento:
 
   - nome: Nome do estacionamento.
   - endereço: Endereço do estacionamento.
-  - vagas: Coleção de vagas (Vaga).
-  - reservas: Coleção de reservas (Reserva).
+  - capacidadeTotal: capacidade total do estacionamento.
+  - vagasDisponiveis: número de vagas que estão disponíveis.
+  - precoHora: preço por hora do estacionamento.
+
 
 Cancela:
 
