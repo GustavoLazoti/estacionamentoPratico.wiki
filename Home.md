@@ -243,7 +243,8 @@ Caso de uso para saida do estaciomento:
 
 **Figura 3.3 – Diagrama de Classes**
 
-![Classe UML](https://github.com/user-attachments/assets/999c9dec-a452-47c6-9aae-7df3f7761598)
+![mermaid-diagram-2025-05-12-193039](https://github.com/user-attachments/assets/c1a11767-1f33-439f-9327-6148d9282ac1)
+
 
 
 ## 5. Modelos de Componentes
