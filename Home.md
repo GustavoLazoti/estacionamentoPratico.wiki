@@ -124,8 +124,46 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 
 ### 3.3 Diagrama de Estados
-![Editor](https://github.com/user-attachments/assets/d6b0c5b9-9496-4647-a0af-e3cfd9421a11)
 
+![mermaid-diagram-2025-05-12-191440](https://github.com/user-attachments/assets/b043f621-d0bb-49e1-96cd-e49a7ed94548)
+
+#### Aguardando Entrada
+- Veículo ainda não foi detectado ou não iniciou o processo de entrada.
+- O sistema está ocioso, aguardando um novo evento de aproximação do veículo à cancela.
+
+#### Em Processo de Entrada
+- O veículo foi detectado e o sistema está registrando os dados da entrada (ex: leitura de placa, horário)..
+
+#### Estacionado
+- O veículo está dentro do estacionamento.
+- Estado de espera, aguardando solicitação de saída do usuário.
+
+#### Pagamento Pendente
+- O usuário solicitou a saída, mas o pagamento ainda não foi iniciado.
+- O sistema aguarda o fim do cadastro e inicia o método de pagamento (Pix).
+
+#### Pagamento em Processamento
+- O sistema está processando o pagamento.
+- Inclui o tempo de espera pela resposta do serviço externo.
+
+#### Pagamento Aprovado
+- O pagamento foi confirmado com sucesso.
+- O veículo está autorizado a sair; cancela de saída pode ser liberada.
+
+#### Pagamento Falhou
+- Ocorreu uma falha no processamento do pagamento (ex: falha na API Pix, saldo insuficiente).
+- O usuário pode tentar novamente ou decidir ir pelo método padrão do estabelecimento.
+
+#### Aguardando Saída
+- Pagamento aprovado, mas o veículo ainda não passou pela cancela de saída.
+- O sistema aguarda a confirmação da saída física do veículo.
+
+#### Saindo
+- Processo de saída em andamento (ex: cancela abrindo, sensores detectando passagem).
+
+#### Saiu
+- O veículo deixou o estacionamento e o evento foi registrado.
+- O sistema finaliza o ciclo e retorna ao estado inicial para esse veículo.
 
 ### 3.4 Protótipo
 Imaginamos uma tela para administradores, representada pela figura abaixo (Alto nível).
