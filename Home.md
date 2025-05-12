@@ -75,12 +75,14 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 ## Fluxo do Cliente:
 
 1. O cliente entra no estacionamento.
-2. Após estacionar o veículo:
-   - Verifica-se se o cliente já está cadastrado no sistema.
+   - Cliente se aproxima do estacionamento e é liberado.
    - Caso **não esteja cadastrado**, o sistema automaticamente cadastra e aguarda a finalização do cadastro via mensagem).
+2. Após estacionar o veículo:
+   - Cliente acessa o local desejado.
 3. Durante a saída:
-   - O cliente recebe uma notificação com as informações para efetuar o pagamento.
-   - O cliente acessa o site de pagamento e realiza o pagamento.
+   - O cliente envia mensagem para o whatsapp da aplicação via Qr code espalhados no local.
+    -Recebe notificação com as informações para efetuar o pagamento.
+   - O cliente realiza o pagamento via pix copia e cola ou qr code.
 4. Após o pagamento, o cliente é liberado para sair do estacionamento.
 
 #### Fluxo do Sistema:
@@ -89,11 +91,12 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 2. O sistema registra a placa no banco de dados.
 3. Durante a permanência do veículo, o sistema aguarda o momento em que o cliente solicita o pagamento.
    - O sistema calcula o valor da estadia com base no horário de entrada e no horário da solicitação de pagamento.
-4. O sistema gera as informações de pagamento (ex.: QR Code Pix) e as envia ao cliente.
-5. Após o pagamento, o sistema:
+4. Ao receber contato do cliente, o sistema finaliza o cadastro requisitando Nome e E-mail.
+5. O sistema gera as informações de pagamento (ex.: QR Code Pix) e as envia ao cliente.
+6. Após o pagamento, o sistema:
    - Registra o pagamento no banco de dados.
    - Registra o horário máximo que o veículo deve sair (15 minutos a partir do pagamento).
-6. Na saída, o sistema captura a placa novamente.
+7. Na saída, o sistema captura a placa novamente.
    - Caso o pagamento esteja confirmado e dentro do prazo, o sistema realiza a liberação do carro.
    - Caso contrário, o sistema bloqueia a saída até que o pagamento seja regularizado.
 
