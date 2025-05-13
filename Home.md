@@ -305,7 +305,7 @@ Registro:
   - dataHoraEntrada: Data e hora de entrada.
   - dataHoraSaida: Data e hora de saída.
   - placa: Placa do veículo.
-  - valorPago: Valor pago.
+  - valorPago: Valor pago. 
 
 ---
 
