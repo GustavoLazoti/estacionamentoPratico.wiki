@@ -238,7 +238,7 @@ Caso de uso para entrada de veículo:
 Caso de uso para pagamento:
 ![mermaid-diagram-2025-05-09-232338](https://github.com/user-attachments/assets/ce58fd81-b925-4ace-8c2b-2f98a8b5a27a)
 
-Caso de uso para saida do estaciomento:
+Caso de uso para saída do estacionamento:
 ![mermaid-diagram-2025-05-09-232819](https://github.com/user-attachments/assets/fbdf7854-4486-4314-b647-739e963cca62)
 
 
