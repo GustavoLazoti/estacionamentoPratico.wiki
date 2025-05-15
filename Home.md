@@ -125,7 +125,8 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 ### 3.3 Diagrama de Estados
 
-![mermaid-diagram-2025-05-12-191440](https://github.com/user-attachments/assets/b043f621-d0bb-49e1-96cd-e49a7ed94548)
+![mermaid-diagram-2025-05-14-214159](https://github.com/user-attachments/assets/5bbdbcdf-d829-431f-94e7-77a5f7d51fa4)
+
 
 #### Aguardando Entrada
 - Veículo ainda não foi detectado ou não iniciou o processo de entrada.
