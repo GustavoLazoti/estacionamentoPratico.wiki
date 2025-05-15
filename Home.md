@@ -438,6 +438,78 @@ Registro:
 - **Padrão Utilizado**: **Decorator** - Anexa funcionalidades adicionais a um objeto dinamicamente.
 ---
 
+# Fluxo de Teste: Pagamento via Pix
+
+## Objetivo
+Validar o fluxo completo de pagamento de estacionamento utilizando Pix, desde a solicitação até a confirmação do pagamento e liberação da saída.
+
+## Pré-condições
+- Usuário/condutor cadastrado no sistema, com veículo associado.
+- Veículo já realizou entrada e possui cobrança pendente.
+- API do Pix e WhatsApp disponíveis (ou mockadas/fake).
+
+---
+
+## Passos do Teste
+
+1. **Solicitação detalhada do usuário**
+   - Usuário acessa o whatsapp via QR Code e informa:
+     - Identificação (pode ser login, CPF, e-mail e placa).
+     - Confirmação do desejo de sair do estacionamento.
+   - O sistema valida a identidade do usuário e o registro de entrada do veículo.
+
+2. **Verificação de pendências**
+   - O sistema consulta se há valores pendentes para aquele veículo/usuário.
+   - Caso existam pendências, exibe o valor e solicita confirmação do pagamento.
+
+3. **Geração do QR Code Pix**
+   - Sistema solicita ao módulo “Pagamento Pix” a geração de um QR Code para pagamento.
+   - Factory Method cria instância do gerador de QR Code.
+   - QR Code é gerado com informações da cobrança.
+
+4. **Exibição do QR Code ao Usuário**
+   - O QR Code é enviado ao usuário via conversa pelo WhatsApp.
+
+5. **Realização do pagamento**
+   - Usuário realiza o pagamento via aplicativo bancário utilizando o QR Code Pix.
+
+6. **Confirmação automática**
+   - Adapter da API Pix recebe a confirmação do pagamento.
+   - O sistema atualiza o status do pagamento para “pago” e registra o evento.
+
+7. **Liberação da saída**
+   - Sistema libera a saída do veículo (cancela automática).
+   - Log de evento é registrado (pagamento, saída).
+
+8. **Notificação ao usuário**
+   - Sistema envia mensagem de confirmação (WhatsApp ou interface) informando que a saída está liberada.
+
+---
+
+## Pós-condições
+- Pagamento registrado e associado à entrada/saída do veículo.
+- Evento logado no sistema.
+- Mensagem de confirmação enviada ao usuário.
+- Veículo liberado para saída.
+
+---
+
+## Validações
+- QR Code corresponde à cobrança correta.
+- Status do pagamento atualizado somente após confirmação do Pix.
+- Logs completos de todas as operações.
+- Usuário recebe confirmação pelo canal correto.
+- Timout de PIX.
+---
+
+## Possíveis Testes Negativos
+- Falha na geração de QR Code Pix (simular indisponibilidade do serviço).
+- Pagamento não confirmado (timeout ou rejeição).
+- Falha na integração com WhatsApp (mensagem não enviada).
+- Falha na atualização do banco de dados.
+- Falha na integração com o banco de dados.
+
+
 ### 7. Modelo de Implantação
 
 Elaborar um diagrama de Deployment para o projeto apresentando a tecnologia que será utilizada em cada camada da arquitetura.
