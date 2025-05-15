@@ -125,7 +125,7 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 ### 3.3 Diagrama de Estados
 
-![mermaid-diagram-2025-05-14-214159](https://github.com/user-attachments/assets/5bbdbcdf-d829-431f-94e7-77a5f7d51fa4)
+![mermaid-diagram-2025-05-12-191440](https://github.com/user-attachments/assets/b043f621-d0bb-49e1-96cd-e49a7ed94548)
 
 
 #### Aguardando Entrada
@@ -244,7 +244,7 @@ Caso de uso para saída do estacionamento:
 
 **Figura 3.3 – Diagrama de Classes**
 
-![mermaid-diagram-2025-05-12-193039](https://github.com/user-attachments/assets/c1a11767-1f33-439f-9327-6148d9282ac1)
+![mermaid-diagram-2025-05-14-214159](https://github.com/user-attachments/assets/5bbdbcdf-d829-431f-94e7-77a5f7d51fa4)
 
 
 
@@ -360,14 +360,6 @@ Registro:
   - Registrar eventos de entrada e saída de veículos.
   - Fornecer logs para auditoria e geração de relatórios.
 - **Padrão Utilizado**: **Singleton** - Garante que haja apenas uma instância do serviço de logs em todo o sistema.
-
----
-
-### Banco de Dados
-- **Descrição**: Armazena todas as informações relevantes do sistema, como histórico de entradas e saídas, dados de pagamento e logs.
-- **Função**: 
-  - Suporte persistente para operações do sistema.
-  - Fornecer dados para consultas e validações futuras.
 
 ---
 
