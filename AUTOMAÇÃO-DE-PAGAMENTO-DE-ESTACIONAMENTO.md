@@ -102,7 +102,8 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 ### 2.2 Diagrama de Classes de Domínio
 
-![Untitled diagram-2025-04-15-003155](https://github.com/user-attachments/assets/cec7ca24-88cb-4964-aeed-df3125859d0b)
+![mermaid-diagram-2025-06-04-182435](https://github.com/user-attachments/assets/a22b1ef1-c315-4e34-85e3-1926ee95bd99)
+
 
 ---
 
