@@ -260,8 +260,8 @@ Caso de uso para pagamento:
 ![mermaid-diagram-2025-06-04-184100](https://github.com/user-attachments/assets/89e6760d-6f43-45d9-bee4-77ba1ffa06b0)
 
 Caso de uso para saída do estacionamento:
-![mermaid-diagram-2025-05-09-232819](https://github.com/user-attachments/assets/fbdf7854-4486-4314-b647-739e963cca62)
 
+![mermaid-diagram-2025-06-04-192550](https://github.com/user-attachments/assets/5eaf7edb-2945-4303-bc9e-3e02ce48108c)
 
 **Figura 3.3 – Diagrama de Classes**
 
