@@ -252,7 +252,7 @@ Imaginamos uma tela para administradores, representada pela figura abaixo (Alto 
 
 ### Diagrama de Modelos de Interação
 Caso de uso para entrada de veículo:
-![mermaid-diagram-2025-05-09-231155](https://github.com/user-attachments/assets/a6c0bb30-a76e-4826-9635-15f5803ab27f)
+![mermaid-diagram-2025-06-03-225059](https://github.com/user-attachments/assets/2ad5fec9-f1a5-45d1-809b-849090cd6cb5)
 
 Caso de uso para pagamento:
 ![mermaid-diagram-2025-05-09-232338](https://github.com/user-attachments/assets/ce58fd81-b925-4ace-8c2b-2f98a8b5a27a)
