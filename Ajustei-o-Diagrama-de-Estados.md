@@ -125,46 +125,65 @@ Este projeto responde a essa necessidade oferecendo uma solução que automatiza
 
 ### 3.3 Diagrama de Estados
 
-![mermaid-diagram-2025-05-12-191440](https://github.com/user-attachments/assets/b043f621-d0bb-49e1-96cd-e49a7ed94548)
+![mermaid-diagram-2025-06-03-224329](https://github.com/user-attachments/assets/53f46bee-ae4a-4895-b8b1-f3eb22b16f53)
 
 
-#### Aguardando Entrada
-- Veículo ainda não foi detectado ou não iniciou o processo de entrada.
-- O sistema está ocioso, aguardando um novo evento de aproximação do veículo à cancela.
 
-#### Em Processo de Entrada
-- O veículo foi detectado e o sistema está registrando os dados da entrada (ex: leitura de placa, horário)..
+## Explicação dos Estados do Diagrama de Automação de Estacionamento
 
-#### Estacionado
-- O veículo está dentro do estacionamento.
-- Estado de espera, aguardando solicitação de saída do usuário.
+### 1. **Aguardando_Aproximacao**
+Estado inicial do sistema. O equipamento/sistema está aguardando que um veículo se aproxime para iniciar o processo de leitura e validação.
 
-#### Pagamento Pendente
-- O usuário solicitou a saída, mas o pagamento ainda não foi iniciado.
-- O sistema aguarda o fim do cadastro e inicia o método de pagamento (Pix).
+### 2. **Realizando_Leitura**
+O sistema detectou a aproximação de um veículo e está realizando a leitura dos dados necessários (ex: placa, tag RFID, QR code, etc.).
 
-#### Pagamento em Processamento
-- O sistema está processando o pagamento.
-- Inclui o tempo de espera pela resposta do serviço externo.
+### 3. **Validando_Leitura**
+Neste estado, o sistema valida se a leitura dos dados do veículo foi realizada com sucesso e se os dados coletados são válidos.
 
-#### Pagamento Aprovado
-- O pagamento foi confirmado com sucesso.
-- O veículo está autorizado a sair; cancela de saída pode ser liberada.
+### 4. **Validando_Pendencias_Placa**
+Após validar a leitura, o sistema verifica se há pendências associadas à placa do veículo (ex: mensalidade em atraso, bloqueios, notificações).
 
-#### Pagamento Falhou
-- Ocorreu uma falha no processamento do pagamento (ex: falha na API Pix, saldo insuficiente).
-- O usuário pode tentar novamente ou decidir ir pelo método padrão do estabelecimento.
+### 5. **Liberado**
+O veículo foi validado e não possui pendências. O acesso está liberado, podendo seguir para etapas adicionais caso necessário (ex: contato via WhatsApp ou coleta de informações do veículo).
 
-#### Aguardando Saída
-- Pagamento aprovado, mas o veículo ainda não passou pela cancela de saída.
-- O sistema aguarda a confirmação da saída física do veículo.
+### 6. **Aguardando_Contato_Whatsapp**
+O sistema aguarda que o cliente realize contato via WhatsApp, geralmente para prosseguir com alguma etapa do processo, como cadastro, validação de informações ou recebimento de instruções.
 
-#### Saindo
-- Processo de saída em andamento (ex: cancela abrindo, sensores detectando passagem).
+### 7. **Aguardando_Informacoes_Veiculo**
+Após o contato inicial, o sistema aguarda que o cliente forneça informações adicionais sobre o veículo, caso sejam necessárias para liberar o acesso.
 
-#### Saiu
-- O veículo deixou o estacionamento e o evento foi registrado.
-- O sistema finaliza o ciclo e retorna ao estado inicial para esse veículo.
+### 8. **Gerando_Dados_Pagamento**
+O sistema está gerando os dados necessários para o pagamento (ex: valor, forma de pagamento, código, link).
+
+### 9. **Aguardando_Pagamento**
+O sistema aguarda a confirmação do pagamento pelo cliente, seja via aplicativo, QR code, cartão, etc.
+
+### 10. **Confirmacao_Pagamento_Operadora**
+Após o cliente efetuar o pagamento, o sistema aguarda a confirmação da operadora ou gateway de pagamento para seguir com a liberação.
+
+### 11. **Confirmado**
+O pagamento foi confirmado com sucesso. O processo pode finalizar com a liberação do veículo ou preparar o sistema para o próximo atendimento.
+
+### 12. **(Final)_Liberado**
+Estado final de sucesso. Todo o fluxo foi completado e o acesso foi liberado ao veículo.
+
+### 13. **Validando_Desejo_Nova_Tentativa**
+Se o pagamento não for confirmado, o sistema verifica se o cliente deseja tentar realizar o pagamento novamente ou encerrar o processo.
+
+### 14. **Aguardando_Nova_Tentativa_Pagamento**
+O sistema aguarda uma nova tentativa de pagamento por parte do cliente, retornando ao fluxo de pagamento.
+
+### 15. **Nao_Confirmado**
+Estado final. O pagamento não foi confirmado e o cliente optou por não tentar novamente, encerrando o processo sem liberação.
+
+### 16. **Nao_Liberado**
+Estado final. O veículo possui pendências que não foram regularizadas, impossibilitando a liberação do acesso.
+
+### 17. **Aguardando_Regularizacao_Pendencias**
+Quando são encontradas pendências na placa, o sistema aguarda que o cliente realize as ações necessárias para regularizar a situação (ex: pagamento de multa, envio de documentos).
+
+### 18. **Regularizacao_Concluida**
+O cliente realizou a regularização das pendências. O sistema retorna para a validação das pendências da placa para verificar se está tudo correto antes de seguir o fluxo.
 
 ### 3.4 Protótipo
 Imaginamos uma tela para administradores, representada pela figura abaixo (Alto nível).
